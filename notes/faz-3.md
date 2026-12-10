@@ -4,8 +4,87 @@ _Bu fazda ne yaptım, ne takıldı, ne öğrendim._
 
 ## Yapılanlar
 
+İlk araştırma turu (10 Aralık 2026). Karar ve sipariş henüz verilmedi.
+
+### Pi modeli: Faz 1 ölçümünden çıkan sınırlar
+
+- BirdNET-Go RSS **~440 MB**, fugleramme render **~105 MB** tepe, üstüne OS.
+  → **Pi Zero 2 W (512 MB) elenir.** 2 GB sınırda yeter, **4 GB rahat.**
+- Inference i9'da 34 ms / pencere, gerçek zamanlı bütçe 1500 ms / pencere (~44× pay).
+  Pi 4 ve Pi 5'in ikisi de muhtemelen yetişir; kesin sayı için Pi'de `birdnet-go benchmark`.
+- **BirdNET Pi'de mi, ayrı makinede mi?** Ölçüme göre Pi'de çalışabilir; ayrı makine
+  gerekmiyor. Tek kutu = daha basit kurulum, fugleramme'nin compose'u da bu düzende.
+
+Pi 5 4 GB Türkiye fiyatları (tarih ve stok satıcıya göre değişiyor, kesin değil):
+
+| Satıcı | Fiyat (KDV dahil) | Stok |
+|---|---:|---|
+| Deneystore | ~4.429 TL | ? |
+| Robolink | ~6.120 TL (havale) | ? |
+| Robotistan | ~6.983 TL | yok |
+| Direnc.net | ~8.020 TL | yok |
+| Amazon.com.tr (Robotistan) | ~8.391 TL | var |
+
+Pi 4 fiyatlarına bakılmadı; Pi 5'ten ucuzsa ve 4 GB ise o da aday.
+
+### Panel
+
+fugleramme'nin harici panel listesi ve Inky boyutları: 4" 640×400, 5.7" 600×448,
+**7.3" 800×480**, 7.5" 1024×600, 13.3" 1600×1200. 7.3" Spectra 6 (6 renk) en mantıklı
+orta nokta: fugleramme'nin harici panel formatı (`e6.py`) bu camı doğrudan destekliyor,
+Faz 2'deki palet de 6 renk.
+
+| Seçenek | Fiyat | Not |
+|---|---:|---|
+| Waveshare 7.3" E6 (SAMM Market) | 6.777 TL KDV dahil | **stokta yok** |
+| Waveshare 7.3" E6 (resmi mağaza) | $57.99–77.99 | sürücü HAT'lı/HAT'sız; kargo + gümrük ayrı |
+| Waveshare 7.3" E6 (AliExpress) | ~$72–87 | HAT dahil olup olmamasına göre |
+| Pimoroni Inky Impression 7.3" (2025) | £66.25 (Pimoroni UK), ~€79 (EU, stokta yok) | hazır kütüphane, kendi sürücüsünü yazma hedefiyle çelişir |
+
+Pimoroni'nin notu: Nisan 2026'dan sonraki 7.3" Inky'ler yeni "AC waveform" Spectra 6 cam
+kullanıyor. Yenileme biraz uzun, renk ve gölgelenme daha iyi. Waveshare modüllerinde aynı
+geçişin olup olmadığına bakılmadı.
+
+**Waveshare'in Pimoroni'ye karşı artısı:** ucuz ve hazır Python kütüphanesi yok sayılabilir.
+SPI komut dizisi datasheet'ten okunup yazılacak, ki projenin asıl hedefi bu.
+
+### Faz 0'dan gelen ikinci mimari seçenek
+
+fugleramme v1.0.0 `/frame.e6` adresinden panelin doğrudan basabileceği 4bpp bir ikili dosya
+sunuyor (ayrıntı `notes/faz-0.md`). Yani:
+
+- **A)** Pi + panel SPI ile Pi'ye bağlı. Sürücü Python'da, Pi'de. (Asıl plan.)
+- **B)** Pi sunucu olarak bir yerde, panel + ESP32 çerçevede. ESP32 `/frame.e6`'yı WiFi'dan
+  çeker ve SPI'dan basar. Sürücü C/C++'ta, mikrodenetleyicide. Çerçevede sadece pil/USB +
+  ESP32 olur, Pi mikrofonla birlikte pencere kenarında durabilir.
+
+B gömülü sistemler açısından daha öğretici, ama ESP32 ve WiFi işi Faz 0–3 zaman bütçesine
+sığmayabilir. Karar Kuzey'in.
+
 ## Takıldığım yerler
+
+- Robotistan ve Robot Sepeti'nde 7.3" E6 ilanı bulamadım; elle bakılmalı.
+- **Mikrofon araştırılmadı** (ucuz USB vs. Clippy EM272Z1).
+- Fiyatların hepsi arama sonuçlarından, ilan tarihleri belirsiz. Sipariş öncesi her satıcı
+  sayfası elle kontrol edilmeli.
 
 ## Ölçümler
 
+Faz 1'den: BirdNET 34 ms/pencere (i9), RSS 438 MB. Bkz. `notes/faz-1.md`.
+
 ## Kararlar ve nedenleri
+
+_Henüz verilmedi._ Öneri: **Pi 5 4 GB (ya da Pi 4 4 GB) + Waveshare 7.3" E6**, A mimarisi.
+Bu, B'ye sonradan geçişi de engellemiyor.
+
+## Kaynaklar
+
+- [SAMM Market — 7.3" E6](https://market.samm.com/en/73-inc-e-ink-spectra-6-e6-tam-renkli-e-paper-ekran-800480)
+- [Waveshare — 7.3inch e-Paper HAT (E)](https://www.waveshare.com/7.3inch-e-paper-hat-e.htm)
+- [Pimoroni — Inky Impression](https://shop.pimoroni.com/en-us/products/inky-impression)
+- [Pimoroni wholesale — AC waveform notu](https://wholesale.pimoroni.com/products/inky-impression-7-3)
+- [Deneystore — Pi 5 4GB](https://www.deneystore.com/raspberry-pi-5-4gb-pmu2843)
+- [Robolink — Pi 5 4GB](https://www.robolinkmarket.com/raspberry-pi-5-4gb)
+- [Robotistan — Pi 5 4GB](https://www.robotistan.com/raspberry-pi-5-4gb)
+- [Direnc.net — Pi 5 4GB](https://www.direnc.net/raspberry-pi-5-4gb)
+- [Amazon.com.tr — Pi 5 4GB](https://www.amazon.com.tr/Raspberry-Pi-4GB-Quad-Core-ARMA76/dp/B0CK3L9WD3)
