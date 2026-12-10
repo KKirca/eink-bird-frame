@@ -12,10 +12,10 @@ Bu bir derleme günlüğü. Her faz tamamlandıkça tikleniyor.
 
 | Faz | Konu | Donanım | Durum |
 |:---:|---|:---:|:---:|
-| 0 | Kurulum ve ilk çıktı | — | ☐ |
-| 1 | Gerçek tespit zinciri, mikrofonsuz | — | ☐ |
+| 0 | Kurulum ve ilk çıktı | — | ☑ |
+| 1 | Gerçek tespit zinciri, mikrofonsuz | — | ☑ |
 | 2 | Panel soyutlama katmanı | — | ☐ |
-| 3 | Donanım araştırması ve sipariş kararı | — | ☐ |
+| 3 | Donanım araştırması ve sipariş kararı | — | ◐ araştırma |
 | — | **🛑 Buradan sonrası satın alma gerektiriyor** | | |
 | 4 | Pi kurulumu ve ilk SPI teması | Pi + panel | ☐ |
 | 5 | Gerçek panel backend'i | Pi + panel | ☐ |
@@ -29,12 +29,12 @@ Bu bir derleme günlüğü. Her faz tamamlandıkça tikleniyor.
 
 **Hedef:** fugleramme'yi kendi makinemde, sahte veriyle çalışır görmek. Elimde güncellenen bir PNG olması.
 
-- [ ] `uv` kurulu mu, değilse kur
-- [ ] fugleramme'yi klonla, `uv sync` çalıştır
-- [ ] Sahte detector'ı başlat (`fugleramme-fake-detector`)
-- [ ] Servisi başlat (`fugleramme-dev`), `localhost:8080` kiosk'u aç
-- [ ] `/admin` sayfasını gez — hangi ayarlar var, mod seçenekleri ne
-- [ ] `--preview` ile tek seferlik PNG üret, dosyayı aç
+- [x] `uv` kurulu mu, değilse kur
+- [x] fugleramme'yi klonla, `uv sync` çalıştır (v1.0.0)
+- [x] Sahte detector'ı başlat (`fugleramme-fake-detector`)
+- [x] Servisi başlat (`fugleramme-dev`), `localhost:8080` kiosk'u aç
+- [x] `/admin` sayfasını gez — hangi ayarlar var, mod seçenekleri ne
+- [x] `--preview` ile tek seferlik PNG üret, dosyayı aç (komut: `fugleramme-frame --preview`)
 
 **Öğrenilecek:** Projenin veri akışı. Detector nereden okunuyor, hangi ayar neyi değiştiriyor, render ne kadar sürüyor.
 
@@ -50,13 +50,13 @@ Bu bir derleme günlüğü. Her faz tamamlandıkça tikleniyor.
 
 BirdNET-Go çevrimdışı dosya analizini destekliyor. Yani kayıtlı kuş seslerini ona analiz ettirip gerçek tespit üretebilirim. Mikrofon sadece sesi *toplama* işi; zincirin geri kalanı mikrofondan bağımsız.
 
-- [ ] BirdNET-Go'yu Docker ile ayağa kaldır
-- [ ] Wiki'den dosya/dizin analizi komutunu bul (README'de yazmıyor)
-- [ ] [xeno-canto](https://xeno-canto.org/)'dan Türkiye kayıtları indir — serçe, karatavuk, saksağan, baştankara, kumru ile başla
-- [ ] Kayıtları analiz ettir, tespitlerin veritabanına düştüğünü doğrula
-- [ ] fugleramme'yi sahte yerine gerçek detector'a bağla (`--detector`)
-- [ ] `fugleramme-check` ile detector'ın beklenen her şeyi döndürdüğünü doğrula
-- [ ] **Ölç:** analiz sırasında CPU ve RAM kullanımı ne? Bu veri Faz 3'te Pi modelini seçerken lazım olacak.
+- [x] BirdNET-Go'yu ayağa kaldır (Docker yerine resmi binary — sudo yok)
+- [x] ~~Dosya/dizin analizi komutunu bul~~ — bu sürümde kaldırılmış; yerine PulseAudio sanal kablo
+- [x] [xeno-canto](https://xeno-canto.org/)'dan Türkiye kayıtları indir — serçe, karatavuk, saksağan, baştankara, kumru ile başla
+- [x] Kayıtları analiz ettir, tespitlerin veritabanına düştüğünü doğrula
+- [x] fugleramme'yi sahte yerine gerçek detector'a bağla (aynı port, `:8090`)
+- [x] `fugleramme-check` ile detector'ın beklenen her şeyi döndürdüğünü doğrula
+- [x] **Ölç:** analiz sırasında CPU ve RAM kullanımı ne? Bu veri Faz 3'te Pi modelini seçerken lazım olacak.
 
 **Öğrenilecek:** BirdNET'in güven eşiği (confidence threshold) nasıl çalışıyor, yanlış pozitifler nasıl görünüyor, sınıflandırma ne kadar pahalı.
 
@@ -93,9 +93,9 @@ BirdNET-Go çevrimdışı dosya analizini destekliyor. Yani kayıtlı kuş sesle
 
 **Hedef:** Ne alacağıma karar vermek. Faz 1'in ölçümü ve Faz 2'nin panel profilleri bu kararı besliyor.
 
-- [ ] Pi modeli: Faz 1'deki CPU ölçümüne göre. BirdNET Pi'de mi çalışacak, ayrı makinede mi?
+- [x] Pi modeli: Faz 1'deki CPU ölçümüne göre. BirdNET Pi'de mi çalışacak, ayrı makinede mi?
 - [ ] Türkiye'de temin edilebilen e-ink modülleri tara (Robot Sepeti, SAMM Market, Amazon.com.tr) — fiyat, stok, çözünürlük, renk sayısı
-- [ ] Pimoroni Inky ile karşılaştır: fiyat farkı, kargo süresi, gümrük
+- [x] Pimoroni Inky ile karşılaştır: fiyat farkı, kargo süresi, gümrük
 - [ ] Mikrofon: ucuz USB ile başla mı, doğrudan Clippy EM272Z1 mi
 - [ ] Toplam bütçeyi çıkar, karar ver
 - [ ] Sipariş ver
