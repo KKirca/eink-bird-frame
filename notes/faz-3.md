@@ -102,6 +102,16 @@ Bedeli: dizüstü kapalıyken yeni kuş gelmez; panel son sayfayı elektriksiz d
 - **SAMM'a sorulacak:** Driver HAT kutuya dahil mi? 27875 Waveshare'in HAT (E) sayfasının kodu, ama
   SAMM ilanı içeriği açıkça yazmıyor.
 
+### Durum: bütçe onayı bekleniyor (24 Aralık 2026)
+
+- Satın alma talebi hazırlandı. Önerilen: tek kutu, 17.672 TL (üst sınır 19.500 TL).
+  Yedek: ekonomik yol, ~10.200 TL (üst sınır 11.200 TL). Yukarıdaki "öneri: ekonomik yol"
+  ilk değerlendirmeydi; Zero 2 W bulunamadığı ve dizüstü sabah kapalı olabileceği için değişti.
+- Panel fiyatı aynı gün 7.106 → 7.124 TL oldu (dolara bağlı).
+- Siparişten önce SAMM'a sorulacak: Driver HAT ve kablolar kutuda mı?
+- Kart seçimi kesinleşmedi. Çerçevenin ahşap/cam kısmı tutarlara dahil değil.
+- Parçalar gelince: Faz 4 (Pi kurulumu, üretici örneğiyle ilk görüntü), sonra gri rampa testi.
+
 ## Takıldığım yerler
 
 - Robotistan ve Robot Sepeti'nde 7.3" E6 ilanı bulamadım; elle bakılmalı.
