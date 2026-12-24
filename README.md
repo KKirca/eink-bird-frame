@@ -14,7 +14,7 @@ Bu bir derleme günlüğü. Her faz tamamlandıkça tikleniyor.
 |:---:|---|:---:|:---:|
 | 0 | Kurulum ve ilk çıktı | — | ☑ |
 | 1 | Gerçek tespit zinciri, mikrofonsuz | — | ☑ |
-| 2 | Panel soyutlama katmanı | — | ☐ |
+| 2 | Panel soyutlama katmanı | — | ☑ |
 | 3 | Donanım araştırması ve sipariş kararı | — | ◐ araştırma |
 | — | **🛑 Buradan sonrası satın alma gerektiriyor** | | |
 | 4 | Pi kurulumu ve ilk SPI teması | Pi + panel | ☐ |
@@ -72,15 +72,15 @@ Kayıtlı kuş seslerini PulseAudio sanal kablosuna çalıp BirdNET-Go'ya mikrof
 
 **Hedef:** PNG'yi alıp bir panelin tam olarak basacağı hale getiren kodu yazmak, çıktıyı dosyaya basmak. Donanım gelince sadece arka uç değişecek, üst katman değişmeyecek.
 
-- [ ] Aday panellerin parametrelerini çıkar: çözünürlük, renk paleti (kaç renk, hangi RGB değerleri), arayüz, yenileme süresi
-- [ ] Bu parametreleri tek bir "panel profili" olarak kodla
-- [ ] Ölçekleme yaz: PNG'yi panelin en-boy oranına oturt — kırpma mı, kenar boşluğu mu? Kararı ver ve nedenini not et
-- [ ] fugleramme'nin `render/dither.py`'ını oku (v1.0.0'da 93 satır), ne yaptığını anla
-- [ ] Kendi dithering'ini yaz: Floyd–Steinberg hata yayılımı, hedef palete kuantalama
-- [ ] Çıktıyı PNG olarak kaydet — "sanal panel"
-- [ ] Orijinal ile sanal panel çıktısını yan yana karşılaştır, kayıp nerede?
-- [ ] Arka ucu değiştirilebilir yap: `FileBackend` şimdi, `SpiBackend` Faz 5'te
-- [ ] Piksel başına 4 bit paketleme yaz, fugleramme'nin `e6.py` çıktısıyla bayt bayt karşılaştır
+- [x] Aday panellerin parametrelerini çıkar: çözünürlük, renk paleti (kaç renk, hangi RGB değerleri), arayüz, yenileme süresi
+- [x] Bu parametreleri tek bir "panel profili" olarak kodla
+- [x] Ölçekleme yaz: PNG'yi panelin en-boy oranına oturt — kırpma değil, kenar boşluğu
+- [x] fugleramme'nin `render/dither.py`'ını oku (v1.0.0'da 93 satır), ne yaptığını anla
+- [x] Kendi dithering'ini yaz: Floyd–Steinberg hata yayılımı, hedef palete kuantalama
+- [x] Çıktıyı PNG olarak kaydet — "sanal panel"
+- [x] Orijinal ile sanal panel çıktısını yan yana karşılaştır, kayıp nerede?
+- [x] Arka ucu değiştirilebilir yap: `FileBackend` şimdi, `SpiBackend` Faz 5'te
+- [x] Piksel başına 4 bit paketleme yaz, fugleramme'nin `e6.py` çıktısıyla bayt bayt karşılaştır
 
 **Öğrenilecek:** Renk kuantalama, hata yayılımı, e-ink'in neden sınırlı paleti olduğu, donanım soyutlaması. Hepsi doğrudan EE konusu.
 

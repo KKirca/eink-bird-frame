@@ -19,7 +19,7 @@ CSV="${1:-out/olcum.csv}"
 mkdir -p "$(dirname "$CSV")"
 BOSTA=20   # çalmadan önce ve sonra boşta ölçülen saniye
 
-PID=$(pgrep -f '^[^ ]*birdnet-go serve' | head -1)
+PID=$(pgrep -f '^[^ ]*birdnet-go serve' | head -1 || true)
 [ -n "$PID" ] || { echo "HATA: birdnet-go serve çalışmıyor"; exit 1; }
 pactl list short sinks | grep -q "$SINK" || { echo "HATA: $SINK sink'i yok"; exit 1; }
 

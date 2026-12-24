@@ -1,5 +1,7 @@
 # Durum raporu — 24 Aralık 2026
 
+> Sonradan: Faz 2 aynı gün tamamlandı, bkz. `faz-2.md`.
+
 Faz 0 ve 1 bitti, Faz 2 başlanmadı, Faz 3 yarım. Faz 2'yi bekleten bir satın alma kararı yok.
 
 ## Fazların gerçek durumu
@@ -56,11 +58,10 @@ Düzeltildi:
   deposunda `epd7in3e.py` var (başlatma dizisi, paketleme, kuantalama). Sürücüyü elle
   yazmak zorunluluk değil, tercih. A kararını 1–3. gerekçeler taşıyor.
 - README: `dither.py` "50 satır" değil 93; Faz 1 girişi kaldırılmış dosya analizini varsayıyordu.
+- `scripts/cal-ve-olc.sh`: BirdNET çalışmıyorken sessizce çıkıyordu, artık hata mesajı veriyor.
 
 Duruyor:
 
-- `scripts/cal-ve-olc.sh:22`: BirdNET çalışmıyorsa `set -e` + `pipefail` yüzünden betik
-  sessizce çıkıyor, 23. satırdaki hata mesajı görünmüyor.
 - `faz-0.md`, `e6` için beş boyut sayıyor; `/frame.e6` yalnızca 7.3", 7.5" ve 13.3" destekliyor.
 - `faz-1.md` tablosunda "boşta (önce)" evresi yok: ortalama %121, 19 örnekteki iki ~%1000
   tepe yüzünden. Boşta yükü %20 diye okunmamalı.
