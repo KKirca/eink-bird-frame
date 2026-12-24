@@ -95,11 +95,12 @@ Kayıtlı kuş seslerini PulseAudio sanal kablosuna çalıp BirdNET-Go'ya mikrof
 **Hedef:** Ne alacağıma karar vermek. Faz 1'in ölçümü ve Faz 2'nin panel profilleri bu kararı besliyor.
 
 - [x] Mimari: panel SPI ile doğrudan Pi'ye bağlı, sürücü Python'da; BirdNET de Pi'de
-- [ ] Pi modeli: 4 GB kararlaştırıldı, Pi 4 mü Pi 5 mi açık
-- [ ] Türkiye'de temin edilebilen e-ink modülleri tara (Robot Sepeti, SAMM Market, Amazon.com.tr) — fiyat, stok, çözünürlük, renk sayısı
-- [ ] Pimoroni Inky ile karşılaştır: fiyat farkı (bakıldı), kargo süresi, gümrük
-- [ ] Mikrofon: ucuz USB ile başla mı, doğrudan Clippy EM272Z1 mi
-- [ ] Toplam bütçeyi çıkar, karar ver
+- [ ] Kart: Zero 2 W (BirdNET dizüstünde) mı, Pi 5 4 GB (tek kutu) mı
+- [x] Türkiye'de temin edilebilen e-ink modülleri tara (Robot Sepeti, SAMM Market, Amazon.com.tr) — fiyat, stok, çözünürlük, renk sayısı
+- [x] Yurt dışı seçeneği: gümrük sonrası SAMM'a göre avantajı yok
+- [x] Mikrofon: önce dizüstününki, yetmezse BOYA BY-M1 + USB ses kartı
+- [x] Toplam bütçeyi çıkar: ekonomik ~10.200 TL, tek kutu ~17.700 TL
+- [ ] Karar ver
 - [ ] Sipariş ver
 
 **Çıktı:** Yolda olan bir kutu.

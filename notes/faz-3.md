@@ -62,10 +62,49 @@ sunuyor (ayrıntı `notes/faz-0.md`). Yani:
 B gömülü sistemler açısından daha öğretici, ama ESP32 ve WiFi işi Faz 0–3 zaman bütçesine
 sığmayabilir. Karar Kuzey'in.
 
+## Alışveriş araştırması, 2. tur (24 Aralık 2026) — öneri, henüz sipariş yok
+
+Ölçüt: düşük-orta bütçe. Aşağıdaki stoklar satıcı sayfasından ya da Akakçe'den okundu; değişebilir.
+
+| Parça | Fiyat (KDV dahil) | Durum |
+|---|---:|---|
+| Waveshare 7.3" E6, SAMM (kod 27875) | 7.106 TL | **stokta, 9 adet** (10 Aralık'ta yoktu) |
+| Pi 5 4 GB, Robotistan | 8.001 TL | stokta |
+| Pi 4 4 GB, Akakçe en ucuz | 7.100 TL | stokta; Pi 5'e göre fark küçük |
+| Pi 5 2 GB | 5.267–7.904 TL | bakılan 6 satıcıda ve Amazon'da yok |
+| Pi Zero 2 W | 1.091–1.708 TL | makul fiyatlı satıcıların hepsinde yok |
+
+**Tuzak:** Akakçe'de "Zero 2 W Header, 1.099,90 TL" görünen ilanın ürün adı "Zero **W** Header",
+yani eski tek çekirdekli model. Alınmayacak.
+
+### İki yol
+
+| | Ekonomik | Tek kutu |
+|---|---:|---:|
+| Panel | 7.106 | 7.106 |
+| Kart | Zero 2 W (header'lı) ~1.700 | Pi 5 4 GB 8.001 |
+| Güç adaptörü | ~470 | 510 |
+| Soğutucu | — | 345 |
+| microSD 64 GB | 883 | 883 |
+| Mikrofon: BOYA BY-M1 + USB ses kartı | başta gerekmez | 717 + 92 |
+| **Toplam** | **~10.200 TL** | **~17.700 TL** |
+
+**Öneri: ekonomik yol.** BirdNET-Go dizüstünde kalır (zaten kurulu), Zero 2 W yalnızca
+fugleramme'yi ve paneli sürer. Mimari A değişmiyor: panel yine SPI ile Pi'ye bağlı, sürücü Python'da.
+fugleramme Zero 2 W'yi "yalnızca çerçeve" için resmen destekliyor (15 kuş ~12 s).
+Faz 1'deki "Zero 2 W elenir" sonucu BirdNET aynı kartta çalışırsa geçerli.
+Bedeli: dizüstü kapalıyken yeni kuş gelmez; panel son sayfayı elektriksiz de korur.
+
+- **Mikrofon:** önce dizüstünün kendi mikrofonu. Yetmezse BY-M1 (3,5 mm) + USB ses kartı.
+  Clippy EM272 topluluğun önerdiği seçenek ama yurt dışından geliyor, şimdilik gerek yok.
+- **Yurt dışından panel avantajlı değil:** 30 € kolaylığı 2026 başında kalktı. Haberlere göre AB dışı
+  %60 vergi + KDV; HAT'lı panel 77,99 $ → kargo hariç ~150 $, SAMM 138 $ (+KDV).
+- **SAMM'a sorulacak:** Driver HAT kutuya dahil mi? 27875 Waveshare'in HAT (E) sayfasının kodu, ama
+  SAMM ilanı içeriği açıkça yazmıyor.
+
 ## Takıldığım yerler
 
 - Robotistan ve Robot Sepeti'nde 7.3" E6 ilanı bulamadım; elle bakılmalı.
-- **Mikrofon araştırılmadı** (ucuz USB vs. Clippy EM272Z1).
 - Fiyatların hepsi arama sonuçlarından, ilan tarihleri belirsiz. Sipariş öncesi her satıcı
   sayfası elle kontrol edilmeli.
 
@@ -101,9 +140,8 @@ ESP32'li istemci ikinci sürüm olarak eklenebilir.
 
 ### Hâlâ açık
 
-- Pi 5 mi Pi 4 mü, hangi satıcı (4 GB kesinleşti)
-- Panel tedarik yolu: Waveshare resmi / AliExpress / SAMM stok bekleme
-- Mikrofon: hiç araştırılmadı
+- Kart: ekonomik yol (Zero 2 W, stok bekleniyor) mu, tek kutu (Pi 5 4 GB) mu
+- Panel: SAMM öneriliyor, HAT içeriği sorulacak
 
 ## Kaynaklar
 
