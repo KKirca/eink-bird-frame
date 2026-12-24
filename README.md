@@ -48,7 +48,7 @@ Bu bir derleme günlüğü. Her faz tamamlandıkça tikleniyor.
 
 **Hedef:** Sahte detector'ı atıp gerçek BirdNET-Go'yu devreye almak — mikrofon satın almadan.
 
-BirdNET-Go çevrimdışı dosya analizini destekliyor. Yani kayıtlı kuş seslerini ona analiz ettirip gerçek tespit üretebilirim. Mikrofon sadece sesi *toplama* işi; zincirin geri kalanı mikrofondan bağımsız.
+Kayıtlı kuş seslerini PulseAudio sanal kablosuna çalıp BirdNET-Go'ya mikrofon girişi gibi dinleterek gerçek tespit üretebilirim (çevrimdışı dosya analizi bu sürümde kaldırılmış). Mikrofon sadece sesi *toplama* işi; zincirin geri kalanı mikrofondan bağımsız.
 
 - [x] BirdNET-Go'yu ayağa kaldır (Docker yerine resmi binary — sudo yok)
 - [x] ~~Dosya/dizin analizi komutunu bul~~ — bu sürümde kaldırılmış; yerine PulseAudio sanal kablo
@@ -75,17 +75,18 @@ BirdNET-Go çevrimdışı dosya analizini destekliyor. Yani kayıtlı kuş sesle
 - [ ] Aday panellerin parametrelerini çıkar: çözünürlük, renk paleti (kaç renk, hangi RGB değerleri), arayüz, yenileme süresi
 - [ ] Bu parametreleri tek bir "panel profili" olarak kodla
 - [ ] Ölçekleme yaz: PNG'yi panelin en-boy oranına oturt — kırpma mı, kenar boşluğu mu? Kararı ver ve nedenini not et
-- [ ] fugleramme'nin `render/dither.py`'ını oku (50 satır), ne yaptığını anla
+- [ ] fugleramme'nin `render/dither.py`'ını oku (v1.0.0'da 93 satır), ne yaptığını anla
 - [ ] Kendi dithering'ini yaz: Floyd–Steinberg hata yayılımı, hedef palete kuantalama
 - [ ] Çıktıyı PNG olarak kaydet — "sanal panel"
 - [ ] Orijinal ile sanal panel çıktısını yan yana karşılaştır, kayıp nerede?
 - [ ] Arka ucu değiştirilebilir yap: `FileBackend` şimdi, `SpiBackend` Faz 5'te
+- [ ] Piksel başına 4 bit paketleme yaz, fugleramme'nin `e6.py` çıktısıyla bayt bayt karşılaştır
 
 **Öğrenilecek:** Renk kuantalama, hata yayılımı, e-ink'in neden sınırlı paleti olduğu, donanım soyutlaması. Hepsi doğrudan EE konusu.
 
 **Çıktı:** Panel modülü, dosya arka ucuyla çalışır durumda. Donanım gelmeden önce yazılım tarafı biter.
 
-**Notlar:** `notes/faz-2.md`
+**Notlar:** `notes/faz-2.md` — adım adım plan: `notes/durum-raporu.md`
 
 ---
 
@@ -93,9 +94,10 @@ BirdNET-Go çevrimdışı dosya analizini destekliyor. Yani kayıtlı kuş sesle
 
 **Hedef:** Ne alacağıma karar vermek. Faz 1'in ölçümü ve Faz 2'nin panel profilleri bu kararı besliyor.
 
-- [x] Pi modeli: Faz 1'deki CPU ölçümüne göre. BirdNET Pi'de mi çalışacak, ayrı makinede mi?
+- [x] Mimari: panel SPI ile doğrudan Pi'ye bağlı, sürücü Python'da; BirdNET de Pi'de
+- [ ] Pi modeli: 4 GB kararlaştırıldı, Pi 4 mü Pi 5 mi açık
 - [ ] Türkiye'de temin edilebilen e-ink modülleri tara (Robot Sepeti, SAMM Market, Amazon.com.tr) — fiyat, stok, çözünürlük, renk sayısı
-- [x] Pimoroni Inky ile karşılaştır: fiyat farkı, kargo süresi, gümrük
+- [ ] Pimoroni Inky ile karşılaştır: fiyat farkı (bakıldı), kargo süresi, gümrük
 - [ ] Mikrofon: ucuz USB ile başla mı, doğrudan Clippy EM272Z1 mi
 - [ ] Toplam bütçeyi çıkar, karar ver
 - [ ] Sipariş ver

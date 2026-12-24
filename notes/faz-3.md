@@ -45,8 +45,9 @@ Pimoroni'nin notu: Nisan 2026'dan sonraki 7.3" Inky'ler yeni "AC waveform" Spect
 kullanıyor. Yenileme biraz uzun, renk ve gölgelenme daha iyi. Waveshare modüllerinde aynı
 geçişin olup olmadığına bakılmadı.
 
-**Waveshare'in Pimoroni'ye karşı artısı:** ucuz ve hazır Python kütüphanesi yok sayılabilir.
-SPI komut dizisi datasheet'ten okunup yazılacak, ki projenin asıl hedefi bu.
+**Waveshare'in Pimoroni'ye karşı artısı:** ucuz. Resmi `e-Paper` deposunda Python örnek
+sürücüsü var (`epd7in3e.py`); yine de SPI komut dizisi datasheet'ten okunup elle yazılacak,
+ki projenin asıl hedefi bu. Örnek sürücü Faz 4'te camı doğrulamak için kullanılır.
 
 ### Faz 0'dan gelen ikinci mimari seçenek
 
@@ -74,8 +75,35 @@ Faz 1'den: BirdNET 34 ms/pencere (i9), RSS 438 MB. Bkz. `notes/faz-1.md`.
 
 ## Kararlar ve nedenleri
 
-_Henüz verilmedi._ Öneri: **Pi 5 4 GB (ya da Pi 4 4 GB) + Waveshare 7.3" E6**, A mimarisi.
-Bu, B'ye sonradan geçişi de engellemiyor.
+### Mimari: **A** (15 Aralık 2026)
+
+Panel SPI ile doğrudan Pi'ye bağlanacak, sürücü Python'da, Pi'de. B (ESP32 + WiFi) elendi.
+
+Gerekçeler:
+
+1. **B, projenin öğrenme hedefini ortadan kaldırıyor.** `src/fugleramme/e6.py` okundu:
+   `/frame.e6` yükü "kontrolcülerin kendi renk kodları", bayt başına iki piksel, camın
+   okuduğu sırada. Yani dithering ve cam sırasına paketleme fugleramme tarafında zaten
+   yapılmış. B'de ESP32'nin işi byte akıtmak; Faz 2'nin tamamı (renk kuantalama,
+   Floyd–Steinberg, palet eşleme) devre dışı kalıyor.
+2. **B kesinlikle daha pahalı:** A'nın donanımı + ESP32 + beslemesi (~200–400 TL).
+   Elde ESP32 yok.
+3. **Zaman.** B, WiFi yığını, HTTP, CRC ve kısıtlı RAM'de bellek yönetimi ekliyor; üstüne
+   ikinci bir araç zinciri ve ekransız/kabuksuz hata ayıklama. 800×480 4bpp = 187 KB,
+   ESP32'ye sığar ama WiFi yığınıyla birlikte parça parça akıtmak gerekir. Yapılabilir,
+   3 haftalık bütçeye sığmaz.
+4. A'da istenen gömülü deneyim zaten var: SPI komut dizisi datasheet'ten elle yazılacak.
+   (Düzeltme, 24 Aralık 2026: burada "Waveshare'in hazır kütüphanesi yok" yazıyordu, yanlış;
+   resmi `epd7in3e.py` var. Elle yazmak zorunluluk değil, tercih. Kararı 1–3 taşıyor.)
+
+**B kapanmadı.** `/frame.e6` yerinde duruyor ve Pi tarafında hiçbir şey değişmeden
+ESP32'li istemci ikinci sürüm olarak eklenebilir.
+
+### Hâlâ açık
+
+- Pi 5 mi Pi 4 mü, hangi satıcı (4 GB kesinleşti)
+- Panel tedarik yolu: Waveshare resmi / AliExpress / SAMM stok bekleme
+- Mikrofon: hiç araştırılmadı
 
 ## Kaynaklar
 
